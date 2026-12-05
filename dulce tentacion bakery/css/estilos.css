@@ -1,0 +1,144 @@
+/* ======================================================
+   ESTILOS Y ANIMACIONES CSS - DULCE TENTACIÓN BAKERY
+   ====================================================== */
+
+/* Color principal institucional */
+.bakery-primary {
+  background-color: #4a2511; /* Chocolate / Cacao pastelero */
+}
+
+body {
+  background-color: #fdf2f8; /* Fondo general rosa pastel suave */
+  color: #3b2f2f;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ======================================================
+   1. FOTOGRAMAS CLAVE (@KEYFRAMES)
+   ====================================================== */
+
+/* Entrada suave con elevación */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulso brillante en bucle para insignias y ofertas */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 5px rgba(217, 119, 6, 0.6);
+  }
+}
+
+/* Flotación sutil del icono del logo */
+@keyframes floatEffect {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ======================================================
+   2. PROPIEDADES DE ANIMACIÓN
+   ====================================================== */
+
+.animate-fade-in-up {
+  animation-name: fadeInUp;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+.animate-badge-glow {
+  animation-name: pulseGlow;
+  animation-duration: 2.5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.animate-float {
+  animation-name: floatEffect;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+/* Retardos escalonados */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+
+/* ======================================================
+   3. TRANSICIONES Y MICROINTERACCIONES
+   ====================================================== */
+
+/* Tarjetas con elevación y sombra al pasar el cursor */
+.card-pastry {
+  background: #ffffff;
+  border: 1px solid #f3d5c0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.35s ease, 
+              border-color 0.35s ease;
+}
+
+.card-pastry:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: #d97706;
+  box-shadow: 0 20px 25px -5px rgba(217, 119, 6, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Zoom suave en las fotos del catálogo */
+.card-pastry img {
+  transition: transform 0.5s ease-out;
+}
+
+.card-pastry:hover img {
+  transform: scale(1.06);
+}
+
+/* Efecto táctil en botones */
+.btn-animated, button, a {
+  transition: all 0.25s ease;
+}
+
+/* Ocultar barra de desplazamiento del carrusel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.whatsapp-float {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+@keyframes flotarSuave {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.tarjeta-pastel {
+  animation: flotarSuave 4s ease-in-out infinite;
+}
+
+.tarjeta-pastel:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.01);
+}

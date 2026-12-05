@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Tentación | Pastelería Artesanal Internacional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="antialiased selection:bg-amber-200">
+
+  <header id="navbar-container"></header>
+
+  <main class="min-h-[70vh]">
+    <!-- HERO BANNER -->
+    <section class="bakery-primary text-amber-50 py-10 sm:py-16 px-4 md:px-12 relative overflow-hidden bg-[url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-blend-multiply bg-center">
+      <div class="animate-fade-in-up max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-black/45 p-6 sm:p-8 rounded-2xl sm:rounded-3xl backdrop-blur-sm border border-white/10 shadow-2xl">
+        <div>
+          <span class="animate-badge-glow bg-amber-500/30 text-amber-200 border border-amber-400/50 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider inline-block">
+            La mejor pastelería del mundo
+          </span>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold mt-3 mb-3 leading-tight text-white">
+            El mejor sabor hecho por las mejores manos
+          </h1>
+          <p class="text-amber-100 text-xs sm:text-base mb-6 leading-relaxed">
+            Horneamos momentos felices todos los días. Disfruta de nuestros kekes caseros, tortas finas y postres recién elaborados.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#catalogo-pasteles" class="w-full sm:w-auto bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-xl shadow-md text-sm transition hover:scale-105 text-center">
+              Pedir Pasteles Ahora
+            </a>
+            <a href="paginas/catalogo.html" data-fallback-scroll="#catalogo-pasteles" class="w-full sm:w-auto bg-amber-900/90 hover:bg-amber-950 text-amber-100 font-bold px-5 py-3 rounded-xl shadow-md text-sm transition hover:scale-105 text-center">
+              Ver Catálogo Completo
+            </a>
+          </div>
+        </div>
+
+        <!-- FORMULARIO DE RESERVA -->
+        <div class="card-pastry p-5 sm:p-6 rounded-xl sm:rounded-2xl text-slate-800 shadow-xl">
+          <h3 class="text-base sm:text-lg font-bold text-amber-900 mb-1">Reserva tu Keke o Torta</h3>
+          <p class="text-xs text-gray-500 mb-4">Déjanos tus datos para coordinar tu recojo o delivery.</p>
+          <form id="reservaForm" class="space-y-3 text-xs sm:text-sm">
+            <input type="text" placeholder="Nombres y Apellidos" required class="w-full border border-gray-300 p-2.5 rounded-lg focus:border-amber-600 outline-none transition">
+            <input type="tel" placeholder="Número de Teléfono / Celular" required class="w-full border border-gray-300 p-2.5 rounded-lg focus:border-amber-600 outline-none transition">
+            <select required class="w-full border border-gray-300 p-2.5 rounded-lg focus:border-amber-600 outline-none bg-white transition">
+              <option value="">Selecciona tu producto deseado</option>
+              <option value="keke">Keke Tradicional / Casero</option>
+              <option value="torta">Torta de Celebración</option>
+              <option value="postre">Postre Especial / Porción</option>
+            </select>
+            <button type="submit" class="w-full bakery-primary text-white font-bold py-3 rounded-lg hover:bg-amber-950 transition shadow-sm text-xs sm:text-sm hover:scale-[1.02]">
+              Reservar Pedido
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PASTELES, TORTAS Y POSTRES CON CARRITO -->
+    <section id="catalogo-pasteles" class="max-w-6xl mx-auto py-10 px-4 md:px-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-amber-900">🎂 Pasteles, Tortas y Dulces de la Casa</h2>
+          <p class="text-xs text-gray-500">Filtra por categoría, revisa la preparación o agrega productos a tu carrito (máx. 10)</p>
+        </div>
+
+        <button type="button" id="openCartBtn" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition self-start md:self-auto">
+          🛒 Ver carrito (<span id="cartCount">0/10</span>)
+        </button>
+      </div>
+
+      <div id="filtros-catalogo" class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-categoria="todos" class="filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-900 text-white">Todos</button>
+        <button type="button" data-categoria="pasteles" class="filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">Pasteles y Tortas</button>
+        <button type="button" data-categoria="kekes" class="filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">Kekes Artesanales</button>
+        <button type="button" data-categoria="postres" class="filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">Postres y Bocaditos</button>
+      </div>
+
+      <div id="catalogo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- CARRUSEL DE ESPECIALIDADES -->
+    <section class="max-w-6xl mx-auto py-10 px-4 md:px-6">
+      <div class="flex justify-between items-center mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-amber-900">🍰 Galería de Especialidades</h2>
+          <p class="text-xs text-gray-500">Desplazamiento automático en bucle continuo con zoom al pasar el cursor</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="carousel-prev" class="bg-amber-100 hover:bg-amber-200 text-amber-900 w-8 h-8 rounded-full font-bold shadow-sm text-xs flex items-center justify-center transition">◀</button>
+          <button type="button" id="carousel-next" class="bg-amber-100 hover:bg-amber-200 text-amber-900 w-8 h-8 rounded-full font-bold shadow-sm text-xs flex items-center justify-center transition">▶</button>
+        </div>
+      </div>
+
+      <div id="pastryCarousel" class="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar scroll-smooth py-2">
+        <div class="min-w-[240px] sm:min-w-[270px] card-pastry rounded-xl overflow-hidden flex flex-col">
+          <div class="overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Zanahoria" class="w-full h-36 sm:h-40 object-cover">
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-amber-950 text-sm">Keke de Zanahoria</h4>
+              <p class="text-[11px] text-gray-500 mt-0.5">Con canela, nueces y frosting suave.</p>
+            </div>
+            <button type="button" class="btn-ver-preparacion mt-3 w-full bg-amber-100 text-amber-900 font-bold py-2 rounded-lg text-xs hover:bg-amber-200" data-titulo="Keke de Zanahoria" data-preparacion="Se rallan zanahorias frescas y se mezclan con harina integral, nueces picadas, aceite vegetal, huevos de corral y especias. Se hornea a 180°C durante 45 minutos y se cubre con crema de queso.">Ver Preparación</button>
+          </div>
+        </div>
+
+        <div class="min-w-[240px] sm:min-w-[270px] card-pastry rounded-xl overflow-hidden flex flex-col">
+          <div class="overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Chocolate" class="w-full h-36 sm:h-40 object-cover">
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-amber-950 text-sm">Keke Húmedo de Chocolate</h4>
+              <p class="text-[11px] text-gray-500 mt-0.5">Cacao peruano con abundante fudge.</p>
+            </div>
+            <button type="button" class="btn-ver-preparacion mt-3 w-full bg-amber-100 text-amber-900 font-bold py-2 rounded-lg text-xs hover:bg-amber-200" data-titulo="Keke de Chocolate" data-preparacion="Cacao puro disuelto en agua caliente, batido con harina, mantequilla y leche. Tras el horneado, se baña con fudge a base de leche condensada y chocolate bitter.">Ver Preparación</button>
+          </div>
+        </div>
+
+        <div class="min-w-[240px] sm:min-w-[270px] card-pastry rounded-xl overflow-hidden flex flex-col">
+          <div class="overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=600&q=80" alt="Naranja" class="w-full h-36 sm:h-40 object-cover">
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-amber-950 text-sm">Keke de Naranja Novedoso</h4>
+              <p class="text-[11px] text-gray-500 mt-0.5">Jugo fresco de naranja y arándanos.</p>
+            </div>
+            <button type="button" class="btn-ver-preparacion mt-3 w-full bg-amber-100 text-amber-900 font-bold py-2 rounded-lg text-xs hover:bg-amber-200" data-titulo="Keke de Naranja" data-preparacion="Batido esponjoso con jugo natural de naranja, ralladura y arándanos. Horneado lento para mantener la jugosidad cítrica.">Ver Preparación</button>
+          </div>
+        </div>
+
+        <div class="min-w-[240px] sm:min-w-[270px] card-pastry rounded-xl overflow-hidden flex flex-col">
+          <div class="overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80" alt="Fresa" class="w-full h-36 sm:h-40 object-cover">
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-amber-950 text-sm">Torta Chantilly con Fresas</h4>
+              <p class="text-[11px] text-gray-500 mt-0.5">Bizcocho esponjoso y fresas frescas.</p>
+            </div>
+            <button type="button" class="btn-ver-preparacion mt-3 w-full bg-amber-100 text-amber-900 font-bold py-2 rounded-lg text-xs hover:bg-amber-200" data-titulo="Torta Chantilly" data-preparacion="Bizcochuelo embebido en jarabe de vainilla. Relleno con capas de crema chantilly montada y fresas seleccionadas.">Ver Preparación</button>
+          </div>
+        </div>
+
+        <div class="min-w-[240px] sm:min-w-[270px] card-pastry rounded-xl overflow-hidden flex flex-col">
+          <div class="overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80" alt="Red Velvet" class="w-full h-36 sm:h-40 object-cover">
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-amber-950 text-sm">Torta Red Velvet Clásica</h4>
+              <p class="text-[11px] text-gray-500 mt-0.5">Terciopelo rojo con crema de queso.</p>
+            </div>
+            <button type="button" class="btn-ver-preparacion mt-3 w-full bg-amber-100 text-amber-900 font-bold py-2 rounded-lg text-xs hover:bg-amber-200" data-titulo="Red Velvet" data-preparacion="Masa roja preparada con cacao suave y buttermilk. Se hornean discos que se alternan con abundante frosting de queso crema fino.">Ver Preparación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS, PAÍSES Y SEDES -->
+    <section id="sobre-nosotros" class="bg-amber-50/80 border-y border-amber-100 py-12 px-4 md:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Nuestra Historia y Presencia</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mt-1">👩‍🍳 Sobre Nosotros, Países y Sedes</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-2 max-w-3xl leading-relaxed">
+            En <strong>Dulce Tentación</strong> elaboramos cada torta, keke y postre bajo recetas artesanales cuidando la frescura de los ingredientes y la atención cercana en cada local.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-amber-950 text-sm">🇵🇪 Perú</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">3 Sedes</span>
+            </div>
+            <p class="text-[11px] text-gray-600 mb-2">Sede principal y horneado diario:</p>
+            <ul class="text-xs text-gray-700 space-y-1">
+              <li>• <strong>San Juan de Miraflores:</strong> Av. Los Héroes 480</li>
+              <li>• <strong>Miraflores:</strong> Calle Schell 315</li>
+              <li>• <strong>Arequipa:</strong> Av. Ejército 620</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-amber-950 text-sm">🇨🇱 Chile</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">2 Sedes</span>
+            </div>
+            <p class="text-[11px] text-gray-600 mb-2">Especialidad en tortas y repostería:</p>
+            <ul class="text-xs text-gray-700 space-y-1">
+              <li>• <strong>Santiago (Providencia):</strong> Av. Nueva Providencia 1420</li>
+              <li>• <strong>Viña del Mar:</strong> Av. Valparaíso 790</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-amber-950 text-sm">🇨🇴 Colombia</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">2 Sedes</span>
+            </div>
+            <p class="text-[11px] text-gray-600 mb-2">Kekes artesanales y café de especialidad:</p>
+            <ul class="text-xs text-gray-700 space-y-1">
+              <li>• <strong>Bogotá (Chapinero):</strong> Cra. 13 # 63-40</li>
+              <li>• <strong>Medellín (El Poblado):</strong> Cra. 43A # 10-25</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-amber-950 text-sm">🇪🇸 España</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">1 Sede</span>
+            </div>
+            <p class="text-[11px] text-gray-600 mb-2">Salón de postres y pedidos a medida:</p>
+            <ul class="text-xs text-gray-700 space-y-1">
+              <li>• <strong>Madrid (Chamberí):</strong> Calle de Bravo Murillo 112</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="max-w-6xl mx-auto py-12 px-4 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Atención y Pedidos</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-950 mt-1">📞 Contáctanos</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-2 mb-5 leading-relaxed">
+            ¿Consultas sobre eventos, pedidos corporativos o disponibilidad en sedes? Escríbenos y te responderemos a la brevedad.
+          </p>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+            <p><strong>🕒 Horario de atención:</strong> Lunes a Domingo de 8:00 a. m. a 9:00 p. m.</p>
+            <p><strong>📱 Teléfono / WhatsApp:</strong> +51 987 654 321</p>
+            <p><strong>✉️ Correo:</strong> contacto@dulcetentacion.pe</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-sm">
+          <h3 class="font-bold text-amber-950 text-base mb-3">Envíanos un mensaje</h3>
+          <form id="contactoForm" class="space-y-3 text-xs sm:text-sm">
+            <input type="text" id="contactoNombre" placeholder="Tu nombre" required class="w-full border border-gray-300 p-2.5 rounded-lg focus:border-amber-600 outline-none">
+            <input type="email" id="contactoCorreo" placeholder="Tu correo electrónico" required class="w-full border border-gray-300 p-2.5 rounded-lg focus:border-amber-600 outline-none">
+            <textarea id="contactoMensaje" rows="3" placeholder="Escribe tu consulta, evento o sede de preferencia..." required class="w-full border border-gray-300 p-2.5 rounded-lg focus:border-amber-600 outline-none"></textarea>
+            <button type="submit" class="w-full bakery-primary text-white font-bold py-2.5 rounded-lg hover:bg-amber-950 transition text-xs sm:text-sm">
+              Enviar Mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL VER CARRITO -->
+  <div id="cartModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white p-5 sm:p-6 rounded-2xl max-w-md w-full relative shadow-2xl border border-amber-200">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="font-extrabold text-amber-950 text-base">🛒 Tu Carrito — Dulce Tentación</h3>
+        <button type="button" id="closeCartBtn" class="text-gray-500 hover:text-gray-800 font-bold text-sm">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="space-y-2.5 max-h-64 overflow-y-auto mb-4 text-xs"></div>
+
+      <div class="border-t pt-3 flex justify-between items-center mb-4">
+        <span class="text-xs font-bold text-gray-700">Total a pagar:</span>
+        <span id="cartTotalText" class="text-base font-extrabold text-amber-950">S/. 0.00</span>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" id="clearCartBtn" class="w-1/3 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-xl text-xs">Vaciar</button>
+        <button type="button" id="goToCheckoutBtn" class="w-2/3 py-2.5 bakery-primary text-white font-bold rounded-xl text-xs">Ir a Pagar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+
+  <script src="js/componentes.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carrusel.js"></script>
+</body>
+</html>

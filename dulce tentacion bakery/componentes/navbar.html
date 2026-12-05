@@ -1,0 +1,36 @@
+<nav class="bakery-primary text-amber-50 shadow-lg sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- LOGO -->
+    <a href="index.html" data-link="index.html" class="flex items-center gap-2 font-extrabold text-base sm:text-lg tracking-wide text-white transition hover:opacity-90">
+      <span class="text-xl leading-none animate-bounce">🧁</span>
+      <span>Dulce Tentación</span>
+    </a>
+
+    <!-- BOTÓN DE 3 RAYITAS SIEMPRE VISIBLE -->
+    <button type="button" id="menu-toggle-btn" aria-label="Abrir menú" aria-expanded="false"
+      class="flex items-center gap-2 bg-amber-900/80 hover:bg-amber-800 text-amber-50 border border-amber-500/40 px-3 py-2 rounded-xl transition active:scale-95">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+      <span class="text-xs font-bold">Menú</span>
+    </button>
+  </div>
+
+  <!-- MENÚ DESPLEGABLE AL PRESIONAR LAS 3 RAYITAS -->
+  <div id="mobile-menu" class="hidden bg-amber-950/95 border-t border-amber-800/70 px-4 py-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm font-semibold">
+      <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+        <a href="index.html" data-link="index.html" class="py-1.5 text-amber-100 hover:text-amber-300 transition">🏠 Inicio</a>
+        <a href="#catalogo-pasteles" class="py-1.5 text-amber-100 hover:text-amber-300 transition">🎂 Catálogo</a>
+        <a href="#sobre-nosotros" class="py-1.5 text-amber-100 hover:text-amber-300 transition">👩‍🍳 Sobre Nosotros</a>
+        <a href="#contacto" class="py-1.5 text-amber-100 hover:text-amber-300 transition">📞 Contacto</a>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-amber-800/60">
+        <button type="button" id="openPortalBtn" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition active:scale-95">
+          🔐 Intranet Clientes
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

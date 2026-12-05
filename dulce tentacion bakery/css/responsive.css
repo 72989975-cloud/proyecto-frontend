@@ -1,0 +1,16 @@
+/* css/responsive.css */
+@media (max-width: 640px) {
+  .card-pastry:hover {
+    transform: translateY(-3px);
+  }
+
+  #pastryCarousel {
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  #mobile-menu.menu-abierto {
+    display: block !important;
+  }
+}

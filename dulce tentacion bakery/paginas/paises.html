@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presencia Internacional | Dulce Tentación</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="antialiased selection:bg-amber-200">
+
+  <header id="navbar-container"></header>
+
+  <main class="max-w-6xl mx-auto py-10 px-4 md:px-6 min-h-[70vh]">
+    <div class="flex justify-between items-center mb-6 border-b border-amber-200 pb-3">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-amber-900">🌏 Presencia Internacional</h2>
+        <p class="text-xs text-gray-500">Selecciona un país para ver nuestras sucursales y franquicias oficiales</p>
+      </div>
+      <a href="../index.html" class="text-xs font-bold text-amber-700 hover:underline">← Inicio</a>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button type="button" onclick="selectCountry('peru')" id="btn-peru" class="country-btn bg-amber-600 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm">🇵🇪 Perú (Sede Matriz)</button>
+      <button type="button" onclick="selectCountry('chile')" id="btn-chile" class="country-btn bg-white border border-amber-200 text-amber-900 font-bold px-4 py-2 rounded-xl text-xs hover:bg-amber-50">🇨🇱 Chile</button>
+      <button type="button" onclick="selectCountry('colombia')" id="btn-colombia" class="country-btn bg-white border border-amber-200 text-amber-900 font-bold px-4 py-2 rounded-xl text-xs hover:bg-amber-50">🇨🇴 Colombia</button>
+      <button type="button" onclick="selectCountry('mexico')" id="btn-mexico" class="country-btn bg-white border border-amber-200 text-amber-900 font-bold px-4 py-2 rounded-xl text-xs hover:bg-amber-50">🇲🇽 México</button>
+    </div>
+
+    <div id="country-content" class="card-pastry p-6 rounded-2xl animate-fade-in-up"></div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="../js/componentes.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/paises.js"></script>
+</body>
+</html>
